@@ -1,0 +1,47 @@
+# Weiterleitungen für frühere Adressen (Cloudflare Pages).
+# /blog/* und /releases/ie-os/* bekommen bewusst keine Platzhalterregel:
+# Unter /blog liegen die Essays, /releases/ie-os/* beantwortet eine Pages Function.
+
+/big-questions /offene-fragen 302
+/big-questions/ /offene-fragen 302
+/critical-gaps /offene-fragen 302
+/critical-gaps/ /offene-fragen 302
+
+/foundations /denker 302
+/foundations/* /denker 302
+
+/os /ueber 302
+/os/* /ueber 302
+
+/framework / 302
+/framework/* / 302
+/ontology / 302
+/ontology/ / 302
+/skills/* / 302
+/method / 302
+/method/ / 302
+/identity-stem / 302
+/identity-stem/ / 302
+
+/blog/analogy-isomorphy-and-the-engineering-stance /blog 302
+/blog/analogy-isomorphy-and-the-engineering-stance/ /blog 302
+/blog/causal-entropy-as-design-telos /blog 302
+/blog/causal-entropy-as-design-telos/ /blog 302
+/blog/collective-identity-as-dissipative-system /blog 302
+/blog/collective-identity-as-dissipative-system/ /blog 302
+/blog/energy-forms-of-identity /blog 302
+/blog/energy-forms-of-identity/ /blog 302
+/blog/identifying-opportunities-higher-order-liberation /blog 302
+/blog/identifying-opportunities-higher-order-liberation/ /blog 302
+/blog/identity-engineering-vs-classical-identity-theories /blog 302
+/blog/identity-engineering-vs-classical-identity-theories/ /blog 302
+/blog/one-space-degrees-of-freedom-and-membrane /blog 302
+/blog/one-space-degrees-of-freedom-and-membrane/ /blog 302
+/blog/organizational-identity-engineering /blog 302
+/blog/organizational-identity-engineering/ /blog 302
+/blog/particles-of-identity /blog 302
+/blog/particles-of-identity/ /blog 302
+/blog/regulatory-geometry-eu-ai-act /blog 302
+/blog/regulatory-geometry-eu-ai-act/ /blog 302
+/blog/the-tension-field-spannung-in-identity-engineering /blog 302
+/blog/the-tension-field-spannung-in-identity-engineering/ /blog 302

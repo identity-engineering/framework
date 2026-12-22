@@ -1,0 +1,20 @@
+---
+/**
+ * Macht sichtbar, welchen Anspruch ein Abschnitt erhebt.
+ */
+export type Status = 'Position' | 'Offene Frage' | 'Nicht behauptet';
+
+interface Props {
+	status: Status;
+}
+
+const { status } = Astro.props;
+
+const styles: Record<Status, string> = {
+	Position: 'border-accent text-accent',
+	'Offene Frage': 'border-dashed border-body text-body',
+	'Nicht behauptet': 'border-rule text-quiet',
+};
+---
+
+<span class:list={['inline-block rounded-sm border px-2 py-0.5 font-sans text-sm', styles[status]]}>{status}</span>

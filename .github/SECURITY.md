@@ -1,18 +1,15 @@
-# Security Policy
+# Sicherheit
 
-## Supported versions
+## Unterstützter Stand
 
-The `main` branch and the currently deployed website are supported.
+Unterstützt werden der Branch `main` und die veröffentlichte Website.
 
-## Reporting a vulnerability
+## Sicherheitslücke melden
 
-Please do not open a public issue for a suspected vulnerability. Report it
-through GitHub's private vulnerability reporting for this repository:
+Bitte eröffne für eine vermutete Sicherheitslücke kein öffentliches Issue. Melde sie vertraulich über GitHub:
 
 https://github.com/identity-engineering/framework/security/advisories/new
 
-Include the affected version or commit, reproduction steps, impact, and any
-suggested mitigation. Remove credentials and personal data from the report.
+Nenne die betroffene Version oder den Commit, die Schritte zum Nachstellen, die möglichen Folgen und, falls bekannt, einen Vorschlag zur Behebung. Entferne vorher Zugangsdaten und personenbezogene Daten.
 
-We will acknowledge a valid report and coordinate disclosure after a fix is
-available.
+Wir bestätigen berechtigte Meldungen und stimmen die Veröffentlichung ab, sobald eine Korrektur verfügbar ist.

@@ -1,0 +1,14 @@
+---
+interface Props {
+	title: string;
+	lead: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<header class="mx-auto max-w-2xl px-6 pt-16 pb-12 md:pt-24">
+	<slot />
+	<h1 class="text-4xl leading-tight md:text-5xl">{title}</h1>
+	<p class="mt-6 text-xl leading-relaxed text-body">{lead}</p>
+</header>

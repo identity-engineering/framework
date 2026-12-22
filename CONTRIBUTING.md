@@ -1,44 +1,38 @@
-# Contributing to Identity Engineering
+# Mitmachen bei Identity Engineering
 
-Thank you for your interest in contributing to Identity Engineering!
+Am meisten helfen uns gute Einwände. Wer zeigt, wo eine Position nicht trägt, bringt das Projekt weiter.
 
-We are building this as an **open, adoptable framework**. Contributions of all kinds are welcome  -  from feedback and ideas to content, examples, and code.
+## Einwände und Fragen
 
-## How to Contribute
+Eröffne ein [Issue auf GitHub](https://github.com/identity-engineering/framework/issues) und nenne:
 
-### 1. Feedback & Ideas
-- Open an issue with the label `feedback` or `idea`
-- Join the discussion on how to improve the framework
+- die Seite oder den Satz, um den es geht
+- deinen Einwand oder deine Frage
+- wenn möglich ein Beispiel, an dem der Unterschied sichtbar wird
 
-### 2. Critical Gaps (limitations)
-- Framework gaps are **public GitHub issues** labeled `gap`
-- Use the **Framework Gap** issue template
-- **Write issues in English** (title, body, resolution comments)
-- Rules and labels: [`docs/gaps-system/`](./docs/gaps-system/)
-- Philosophy: every gap is solvable (or explicitly accepted); nothing important stays hidden
+Sicherheitslücken bitte nicht öffentlich melden. Der Weg dafür steht in [SECURITY.md](./.github/SECURITY.md).
 
-### 3. Content & Documentation
-- Improve explanations in `/content`
-- Add practical examples
-- Help with the mapping to existing theories (Wissner-Gross, Friston, etc.)
+## Texte ändern
 
-### 4. Code & Website
-- Work on the website in `/website`
-- Improve structure, performance, or accessibility
+Der Leitfaden für Sprache und Stil steht in [content/README.md](./content/README.md). Kleine Korrekturen kannst du direkt als Pull Request schicken. Bei neuen Positionen oder Essays bitte zuerst ein Issue eröffnen, damit wir über den Gedanken sprechen können, bevor jemand viel Arbeit hineinsteckt.
 
-### 5. Reporting Issues
-Please use the issue templates when available.
-
-## Development Setup
+## Code ändern
 
 ```bash
 git clone https://github.com/identity-engineering/framework.git
 cd framework
-git checkout initial-setup
+git switch -c mein-vorschlag
+cd website
+npm ci --legacy-peer-deps
+npm run dev
 ```
 
-## Code of Conduct
-We follow a simple principle: be respectful, curious, and focused on building something useful and open.
+Vor dem Pull Request muss `npm run build` im Ordner `website` ohne Fehler durchlaufen. Die Website kommt ohne Frontend-Framework und ohne Animationsbibliotheken aus, und so soll es bleiben. Weitere Hinweise stehen in [website/README.md](./website/README.md).
 
-## License
-By contributing, you agree that your contributions will be licensed under the MIT License.
+## Umgang
+
+Wir gehen respektvoll miteinander um und streiten über Argumente, nicht über Personen.
+
+## Lizenz deiner Beiträge
+
+Mit einem Beitrag erklärst du dich einverstanden, dass Code unter der MIT-Lizenz und Texte unter CC BY 4.0 veröffentlicht werden. Siehe [LICENSE](./LICENSE).

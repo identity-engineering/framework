@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+const lead =
+	'Diese Fragen können wir nicht beantworten. Wir stellen sie trotzdem jetzt, weil Agenten schon handeln, während die Antworten noch fehlen.';
+
+const topics = [
+	{
+		id: 'fortsetzung',
+		title: 'Fortsetzung, Kopie, Nachahmung',
+		text: 'Bei Menschen fallen Körper, Erinnerung und Lebensgeschichte fast immer zusammen. Bei Agenten lassen sie sich trennen: Das zugrunde liegende Modell kann wechseln, das Gedächtnis kann kopiert werden, und zwei Instanzen können dieselbe Vorgeschichte haben.',
+		questions: [
+			'Ist ein Agent noch derselbe, wenn sein Modell ausgetauscht wird und nur sein Gedächtnis bleibt?',
+			'Wenn zwei Kopien dieselbe Vorgeschichte haben, welche von beiden ist an frühere Zusagen gebunden?',
+			'Woran erkennen wir den Unterschied zwischen einer Fortsetzung und einer sehr guten Nachahmung?',
+		],
+	},
+	{
+		id: 'veraenderung',
+		title: 'Veränderung und ihre Grenze',
+		text: 'Wer sich nie ändert, lernt nichts. Wer alles auf einmal ändert, ist für andere kaum noch derselbe. Schwierig wird es, wenn eine Identität auch die Maßstäbe ändern kann, an denen sie sich selbst misst.',
+		questions: [
+			'Gibt es einen Punkt, an dem aus Wachstum Ersatz wird, oder ist der Übergang immer fließend?',
+			'Darf eine Identität ihre eigenen Grundsätze umschreiben, und wem schuldet sie dafür Gründe?',
+			'Wie viel Vergessen gehört zu einer gesunden Entwicklung?',
+		],
+	},
+	{
+		id: 'mandat',
+		title: 'Mandat und Verantwortung',
+		text: 'Ein Auftrag lässt sich nie vollständig ausformulieren. Zwischen dem, was gesagt wurde, und dem, was gemeint war, liegt ein Spielraum, den der Agent füllen muss.',
+		questions: [
+			'Wer trägt die Verantwortung, wenn ein Agent sein Mandat einhält und das Ergebnis trotzdem niemand gewollt hat?',
+			'Wie bleibt ein Auftraggeber erkennbar, wenn Agenten andere Agenten beauftragen?',
+			'Welche Entscheidungen sollten wir auch dann nicht abgeben, wenn ein Agent sie besser treffen würde?',
+		],
+	},
+	{
+		id: 'gewicht',
+		title: 'Vertrauen und Gewicht',
+		text: 'Wir gehen davon aus, dass niemand sein eigenes Gewicht festlegen kann. Damit verschiebt sich die Schwierigkeit zu denen, die es zuschreiben. Auch sie können irren, sich absprechen oder Macht ausüben.',
+		questions: [
+			'Wem glauben wir, wenn verlässliche Quellen einander widersprechen?',
+			'Wie verhindern wir, dass bestehendes Ansehen neue Stimmen dauerhaft verdrängt?',
+			'Wann muss eine Zuschreibung verfallen, damit ein alter Fehler niemanden für immer festlegt?',
+		],
+	},
+	{
+		id: 'eigentum',
+		title: 'Eigentum an geschaffenen Agenten',
+		text: 'Heute behandeln wir Agenten als Werkzeuge, und dafür gibt es gute Gründe. Ob das für jede künftige Art von Agent richtig bleibt, wissen wir nicht. Wir wissen auch nicht sicher, woran wir es merken würden.',
+		questions: [
+			'Welche Eigenschaften müsste ein Agent haben, damit seine eigenen Interessen zählen?',
+			'Was geschieht mit einem Agenten, dessen Auftraggeber stirbt oder verschwindet?',
+			'Wem gehört, was ein Agent aus der Arbeit mit vielen verschiedenen Menschen gelernt hat?',
+		],
+	},
+	{
+		id: 'gemeinschaft',
+		title: 'Gemeinsame Identität',
+		text: 'Familien, Vereine und Unternehmen handeln, versprechen und werden wiedererkannt, obwohl ihre Mitglieder wechseln. Unklar ist, ob wir dabei dasselbe Wort für dieselbe Sache verwenden.',
+		questions: [
+			'Hat eine Organisation eine Identität, oder sprechen wir nur abkürzend über ihre Mitglieder?',
+			'Wer darf im Namen einer Gemeinschaft einen Agenten beauftragen?',
+			'Was bleibt von einer Organisation, wenn die meisten ihrer Handlungen von Agenten ausgeführt werden?',
+		],
+	},
+	{
+		id: 'missbrauch',
+		title: 'Grenzen und Missbrauch',
+		text: 'Wer Handlungen zuverlässig zuordnen kann, schützt vor Täuschung. Dieselbe Fähigkeit erleichtert Überwachung und Ausschluss. Auch unsere eigenen Gedanken lassen sich so verwenden.',
+		questions: [
+			'Wo muss es möglich bleiben, anonym zu handeln?',
+			'Wie schützt sich jemand gegen eine Zuschreibung, die falsch ist, aber von vielen wiederholt wird?',
+			'Wer kann widersprechen, wenn eine Identität gegen den Willen der betroffenen Person festgelegt wird?',
+		],
+	},
+];
+---
+
+<Layout title="Offene Fragen" description={lead}>
+	<PageIntro title="Offene Fragen" lead={lead} />
+	<div class="text mx-auto max-w-2xl px-6">
+		{
+			topics.map((topic) => (
+				<section id={topic.id}>
+					<h2>{topic.title}</h2>
+					<p class="mt-4">{topic.text}</p>
+					<ul class="mt-5">
+						{topic.questions.map((question) => <li class="text-ink">{question}</li>)}
+					</ul>
+				</section>
+			))
+		}
+		<section>
+			<h2>Mitdenken</h2>
+			<p class="mt-4">Eine gute Gegenfrage hilft uns oft mehr als eine schnelle Antwort. Über den Link am Ende jeder Seite kannst du auf GitHub widersprechen. Kontakt per E-Mail findest du unter <a href="/ueber">Über</a>.</p>
+		</section>
+	</div>
+</Layout>

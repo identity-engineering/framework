@@ -1,70 +1,55 @@
 ---
 /**
- * Site chrome: header, page slot, automatic per-page GapsSection, footer.
- * One unique page:* slug per URL (see resolveGapsPageSlug in lib/gaps.ts).
+ * Grundgerüst aller Seiten: Metadaten, Header, Inhalt, Footer.
  */
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import GapsSection from '../components/GapsSection.astro';
-import { resolveGapsPageSlug } from '../lib/gaps';
 import '../styles/global.css';
 
 interface Props {
-	title: string;
-	/**
-	 * Per-page gaps control:
-	 * - omit: auto from URL (single unique page:* slug)
-	 * - string: force that slug
-	 * - false: hide GapsSection
-	 */
-	gaps?: string | false;
+	/** Seitentitel ohne Markenzusatz. Auf der Startseite weglassen. */
+	title?: string;
+	description?: string;
+	type?: 'website' | 'article';
 }
 
-const { title, gaps } = Astro.props;
+const {
+	title,
+	description = 'Agenten dürfen für dich handeln, aber nie du werden. Ein offenes philosophisches Projekt über Identität, Mandat und Zuständigkeit, gedacht von Grund auf.',
+	type = 'website',
+} = Astro.props;
 
-const gapsSlug: string | null = (() => {
-	if (gaps === false) return null;
-	if (typeof gaps === 'string') return gaps;
-	return resolveGapsPageSlug(Astro.url.pathname);
-})();
+const siteName = 'Identity Engineering';
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="de">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Identity Engineering: a science-grounded framework for consciously shaping human identities in the AI era." />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		<meta name="theme-color" content="#0a0a0f" />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:locale" content="de_DE" />
+		<meta property="og:type" content={type} />
+		<meta property="og:title" content={title ?? siteName} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={new URL('/logo.png', Astro.site).href} />
+		<meta property="og:image:alt" content="Logo von Identity Engineering" />
+		<meta name="twitter:card" content="summary" />
 	</head>
-	<body class="min-h-screen flex flex-col">
+	<body class="flex min-h-screen flex-col">
+		<a href="#inhalt" class="sr-only focus:not-sr-only focus:px-6 focus:py-3">Zum Inhalt springen</a>
 		<Header />
-		<div class="flex-1">
+		<main id="inhalt" class="flex-1">
 			<slot />
-			{gapsSlug && <GapsSection page={gapsSlug} />}
-		</div>
+		</main>
 		<Footer />
 	</body>
 </html>
-
-<style is:global>
-	:root {
-		--accent: 136, 58, 234;
-		--accent-light: 224, 204, 250;
-		--accent-dark: 49, 10, 101;
-		--success: 16, 185, 129;
-	}
-
-	html {
-		font-family: system-ui, sans-serif;
-		background: #0a0a0f;
-		color: #ededed;
-		scroll-behavior: smooth;
-	}
-
-	body {
-		margin: 0;
-	}
-</style>

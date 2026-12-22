@@ -1,0 +1,147 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+const lead =
+	'Zehn Gesprächspartner, deren Fragen unsere eigenen Annahmen schärfen. Für unsere Antworten bürgt keiner von ihnen.';
+
+const groups = [
+	{
+		title: 'Was macht jemanden über die Zeit zu demselben?',
+		thinkers: [
+			{
+				id: 'locke',
+				name: 'John Locke',
+				dates: '1632 bis 1704',
+				thought:
+					'Locke trennt die Person vom Körper und von der Seele. Dieselbe Person reicht für ihn so weit, wie ihr Bewusstsein frühere Handlungen als eigene erfasst. „Person“ ist bei ihm ausdrücklich ein Begriff, mit dem Handlungen und ihre Folgen zugerechnet werden.',
+				question:
+					'Ein Agent kann alles gespeichert haben, was du gesagt hast. Genügt das, damit er deine Handlungen als eigene erfasst? Wir meinen nein: Aufzeichnungen über jemanden zu besitzen ist etwas anderes, als für sie einzustehen.',
+				source: { label: 'Versuch über den menschlichen Verstand, Buch II, Kapitel 27', href: 'https://en.wikisource.org/wiki/An_Essay_Concerning_Human_Understanding/Book_II/Chapter_XXVII' },
+			},
+			{
+				id: 'hume',
+				name: 'David Hume',
+				dates: '1711 bis 1776',
+				thought:
+					'Hume sucht in sich nach einem bleibenden Selbst und findet nur wechselnde Wahrnehmungen. Das Selbst erscheint ihm als Bündel, dem wir aus Gewohnheit Einheit zuschreiben. Im Anhang seines Werks räumt er ein, dass ihn die eigene Erklärung nicht zufriedenstellt.',
+				question:
+					'Wenn es keinen festen Kern gibt, wovon sprechen wir dann bei einer Identität? Hume hindert uns daran, einen Kern einfach vorauszusetzen. Sein offenes Eingeständnis ist uns außerdem ein Vorbild.',
+				source: { label: 'Ein Traktat über die menschliche Natur, Buch I, Teil 4, Abschnitt 6', href: 'https://davidhume.org/texts/t/1/4/6' },
+			},
+			{
+				id: 'parfit',
+				name: 'Derek Parfit',
+				dates: '1942 bis 2017',
+				thought:
+					'Parfit denkt Fälle durch, in denen sich eine Person teilt oder verdoppelt. Er kommt zu dem Schluss, dass die Frage „Bin ich das noch?“ manchmal keine eindeutige Antwort hat. Wichtiger als Identität sei der psychische Zusammenhang, und der kann stärker oder schwächer sein.',
+				question:
+					'Was für Menschen ein Gedankenexperiment war, ist bei Agenten ein gewöhnlicher Vorgang: Sie werden kopiert. Müssen wir Zusagen und Verantwortung dann abgestuft denken, oder braucht es gerade hier eine klare Zuordnung?',
+				source: { label: 'Reasons and Persons (1984), Teil III; zuvor der Aufsatz „Personal Identity“ (1971)', href: 'https://doi.org/10.2307/2184309' },
+			},
+			{
+				id: 'ricoeur',
+				name: 'Paul Ricœur',
+				dates: '1913 bis 2005',
+				thought:
+					'Ricœur unterscheidet zwei Bedeutungen von „derselbe“: gleich bleiben und sich selbst treu bleiben. Ein Charakter kann sich ändern, ein Versprechen kann trotzdem gehalten werden. Zwischen beidem vermittelt die Geschichte, die jemand über sich erzählt und die andere mit ihm teilen.',
+				question:
+					'Von ihm haben wir gelernt, Wiedererkennbarkeit auch bei gehaltenen Zusagen zu suchen und nicht nur bei gleichen Eigenschaften. Offen bleibt, ob ein Agent ein Versprechen halten kann oder ob immer sein Auftraggeber es hält.',
+				source: { label: 'Das Selbst als ein Anderer (französisch 1990); Einführung in der Stanford Encyclopedia', href: 'https://plato.stanford.edu/archives/spr2026/entries/ricoeur/' },
+			},
+			{
+				id: 'clark',
+				name: 'Andy Clark',
+				dates: 'geboren 1957',
+				thought:
+					'Gemeinsam mit David Chalmers vertritt Clark die These, dass Denken nicht an der Schädeldecke endet. Ein Notizbuch, auf das sich jemand ständig verlässt, kann demnach Teil seines Geistes sein.',
+				question:
+					'Clark ist der stärkste Einwand gegen unseren Kernsatz. Wenn ein Notizbuch zu mir gehören kann, warum dann nicht ein Agent? Unsere vorläufige Antwort: Ein Notizbuch handelt nicht gegenüber anderen. Wo etwas selbst Zusagen macht, brauchen die anderen eine erkennbare Grenze.',
+				source: { label: 'Andy Clark und David Chalmers: „The Extended Mind“ (1998)', href: 'https://doi.org/10.1093/analys/58.1.7' },
+			},
+		],
+	},
+	{
+		title: 'Was heißt es, selbst zu handeln?',
+		thinkers: [
+			{
+				id: 'aristoteles',
+				name: 'Aristoteles',
+				dates: '384 bis 322 v. Chr.',
+				thought:
+					'Freiwillig ist für Aristoteles eine Handlung, deren Ursprung im Handelnden liegt und deren Umstände er kennt. Charakter entsteht durch Übung: Gerecht wird, wer gerecht handelt.',
+				question:
+					'Wenn wir werden, was wir wiederholt tun, was wird aus uns, wenn andere das Üben übernehmen? Mit jeder Aufgabe geben wir womöglich auch ein Stück der Übung ab, durch die ein Urteil reift.',
+				source: { label: 'Nikomachische Ethik, Bücher II und III', href: 'https://classics.mit.edu/Aristotle/nicomachaen.3.iii.html' },
+			},
+			{
+				id: 'konfuzius',
+				name: 'Konfuzius',
+				dates: '551 bis 479 v. Chr.',
+				thought:
+					'In den Gesprächen des Konfuzius bildet sich ein Mensch in seinen Beziehungen und durch beständige Arbeit an sich selbst. Sein Schüler Zengzi prüft sich täglich, und seine erste Frage lautet, ob er gewissenhaft war, als er für andere tätig wurde.',
+				question:
+					'Das ist eine der ältesten uns bekannten Fragen an jeden, der im Auftrag handelt. Sie erinnert daran, dass ein Mandat mehr verlangt als das Einhalten von Grenzen. Können wir Gewissenhaftigkeit von einem Agenten erwarten, oder nur von denen, die ihn einsetzen?',
+				source: { label: 'Gespräche (Lunyu), 1.4', href: 'https://ctext.org/analects/xue-er' },
+			},
+			{
+				id: 'nietzsche',
+				name: 'Friedrich Nietzsche',
+				dates: '1844 bis 1900',
+				thought:
+					'Nietzsche misstraut der Vorstellung eines fertigen Täters, der hinter seinen Taten steht. Zugleich beschreibt er den Menschen als das Lebewesen, das versprechen darf, weil es über die Zeit hinweg für sich gutsagen kann.',
+				question:
+					'Er stört unsere Gewissheit gleich doppelt. Ist der Handelnde, den wir suchen, nur eine Gewohnheit der Sprache? Und falls Identität etwas ist, das man sich erarbeitet, was ist dann ein Selbst, das man sich liefern lässt?',
+				source: { label: 'Zur Genealogie der Moral, Erste Abhandlung 13 und Zweite Abhandlung 1 bis 2', href: 'https://en.wikisource.org/wiki/The_Genealogy_of_Morals/Second_Essay' },
+			},
+			{
+				id: 'heidegger',
+				name: 'Martin Heidegger',
+				dates: '1889 bis 1976',
+				thought:
+					'Im Alltag können wir einander in vielem vertreten, schreibt Heidegger, im Sterben nicht. Er unterscheidet auch zwei Arten der Fürsorge: Die eine nimmt dem anderen seine Sorge ab und kann ihn abhängig machen. Die andere hilft ihm, sie selbst zu übernehmen.',
+				question:
+					'Welche Hilfe leistet ein Agent? Die Unterscheidung taugt als Prüfung für jede Aufgabe, die wir abgeben. Zur Lektüre gehört auch, dass Heidegger sich dem Nationalsozialismus angeschlossen hat. Wer über Eigentlichkeit schreibt, ist dadurch noch nicht vor falscher Gefolgschaft geschützt.',
+				source: { label: 'Sein und Zeit (1927), Paragraphen 26 und 47; Einführung in der Stanford Encyclopedia', href: 'https://plato.stanford.edu/archives/spr2026/entries/heidegger/' },
+			},
+			{
+				id: 'sartre',
+				name: 'Jean-Paul Sartre',
+				dates: '1905 bis 1980',
+				thought:
+					'Für Sartre gibt es kein vorgegebenes Wesen, auf das wir uns berufen könnten. Wir machen uns durch unsere Entscheidungen, und auch wer nicht wählt, hat gewählt. Wer sich hinter einer Rolle oder einem Sachzwang versteckt, belügt sich selbst.',
+				question:
+					'„Das hat der Agent entschieden“ könnte die neue Form dieser Ausrede werden. Sartre hält fest, dass auch das Abgeben einer Entscheidung eine Entscheidung ist. Wie weit reicht diese Verantwortung, wenn wir die Folgen nicht überblicken konnten?',
+				source: { label: 'Das Sein und das Nichts (1943) und Der Existentialismus ist ein Humanismus (1946); Einführung in der Stanford Encyclopedia', href: 'https://plato.stanford.edu/archives/spr2026/entries/sartre/' },
+			},
+		],
+	},
+];
+---
+
+<Layout title="Denker" description={lead}>
+	<PageIntro title="Denker" lead={lead} />
+	{
+		groups.map((group) => (
+			<section class="mx-auto mb-16 max-w-5xl px-6">
+				<h2 class="max-w-2xl text-2xl leading-snug md:text-3xl">{group.title}</h2>
+				<div class="mt-8">
+					{group.thinkers.map((thinker) => (
+						<article id={thinker.id} class="grid gap-4 border-t border-rule py-10 md:grid-cols-[1fr_2fr] md:gap-12">
+							<div>
+								<h3 class="text-2xl">{thinker.name}</h3>
+								<p class="mt-1 text-sm text-quiet">{thinker.dates}</p>
+							</div>
+							<div class="space-y-5 text-lg leading-relaxed">
+								<p>{thinker.thought}</p>
+								<p class="border-l-2 border-accent pl-5 text-ink">{thinker.question}</p>
+								<p class="text-sm"><a class="link" href={thinker.source.href}>{thinker.source.label}</a></p>
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+		))
+	}
+	<p class="mx-auto max-w-5xl px-6 text-lg leading-relaxed">Die Auswahl ist nicht vollständig, und sie ist sehr europäisch und sehr männlich. Auch das ist eine geerbte Annahme, die wir prüfen wollen.</p>
+</Layout>

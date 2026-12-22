@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+const lead =
+	'Wer über Grundfragen schreibt, klingt schnell sicherer, als er ist. Darum halten wir hier fest, welche Ansprüche wir nicht erheben.';
+---
+
+<Layout title="Was wir nicht behaupten" description={lead}>
+	<PageIntro title="Was wir nicht behaupten" lead={lead} />
+	<div class="text mx-auto max-w-2xl px-6">
+		<h2>Keine mathematischen Beweise</h2>
+		<p>Unsere Positionen sind Argumente. Sie nennen Gründe, und Gründe lassen sich bestreiten. Wir leiten nichts formal her und geben keinem Gedanken die Form einer Formel, um ihn strenger wirken zu lassen.</p>
+
+		<h2>Keine Physik und keine neue Naturwissenschaft</h2>
+		<p>Wir haben kein Naturgesetz der Identität gefunden und suchen auch keines. Identität ist für uns eine Frage danach, wer handelt, wer Verantwortung trägt und wer wiedererkannt wird. Das ist eine philosophische Frage mit praktischen Folgen.</p>
+
+		<h2>Keine empirische Validierung</h2>
+		<p>Wir haben keine Studien durchgeführt, die unsere Positionen bestätigen. Wo eine Position voraussagt, dass Menschen oder Organisationen mit ihr besser zurechtkommen, ist das eine Vermutung. Sie müsste erst untersucht werden.</p>
+
+		<h2>Kein fertiges Produkt</h2>
+		<p>Auf dieser Website gibt es nichts zu kaufen und nichts zu abonnieren. Aus den Texten folgt auch nicht, dass eine bestimmte Software die beschriebenen Fragen löst.</p>
+
+		<h2>Kein Standardvorschlag</h2>
+		<p>Wir schlagen kein Protokoll, kein Datenformat und keine Norm vor. Ein Standard legt fest, was viele gemeinsam tun sollen. Dafür müssten die Grundfragen klarer sein, als sie es heute sind.</p>
+
+		<h2>Was dann bleibt</h2>
+		<p>Es bleiben begründete Positionen, benannte Lücken und die Bereitschaft, uns zu korrigieren. In den <a href="/blog">Essays</a> steht an den entscheidenden Stellen, ob wir eine Position vertreten, eine Frage offen lassen oder etwas ausdrücklich nicht behaupten. Was wir noch nicht wissen, sammeln wir unter <a href="/offene-fragen">Offene Fragen</a>.</p>
+	</div>
+</Layout>

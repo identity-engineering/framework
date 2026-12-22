@@ -1,0 +1,39 @@
+---
+/**
+ * Rahmen für die Kern-Essays. Titel und Einleitung kommen aus lib/essays.ts.
+ * Inline-Tags in den Texten auf einer Zeile halten, sonst gehen Leerzeichen verloren.
+ */
+import Layout from './Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import StatusLabel from '../components/StatusLabel.astro';
+import { essays, type EssaySlug } from '../lib/essays';
+
+interface Props {
+	slug: EssaySlug;
+}
+
+const { slug } = Astro.props;
+const essay = essays.find((entry) => entry.slug === slug)!;
+const others = essays.filter((entry) => entry.slug !== slug);
+---
+
+<Layout title={essay.title} description={essay.lead} type="article">
+	<article>
+		<PageIntro title={essay.title} lead={essay.lead}>
+			<p class="mb-6 flex flex-wrap items-center gap-3 text-sm text-quiet">
+				<StatusLabel status="Position" />
+				<span>{essay.question}</span>
+			</p>
+		</PageIntro>
+		<div class="text mx-auto max-w-2xl px-6">
+			<slot />
+		</div>
+	</article>
+
+	<nav aria-label="Weitere Essays" class="mx-auto mt-20 max-w-2xl border-t border-rule px-6 pt-8">
+		<h2 class="text-xl">Weitere Essays</h2>
+		<ul class="mt-4 space-y-3">
+			{others.map((entry) => <li><a class="link" href={`/blog/${entry.slug}`}>{entry.title}</a></li>)}
+		</ul>
+	</nav>
+</Layout>

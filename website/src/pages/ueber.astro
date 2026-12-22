@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+const lead =
+	'Identity Engineering fragt, was Identität bedeutet, wenn Agenten für Menschen und Organisationen handeln.';
+---
+
+<Layout title="Über" description={lead}>
+	<PageIntro title="Über Identity Engineering" lead={lead} />
+	<div class="text mx-auto max-w-2xl px-6">
+		<p>Vieles, was früher nur ein Mensch tun konnte, lässt sich heute an einen Agenten abgeben. Damit wird eine alte philosophische Frage praktisch: Wer hat gehandelt, wer steht dafür ein, und was bleibt dabei unvertretbar bei uns? Wir arbeiten an klaren Begriffen für diese Fragen.</p>
+		<p>Das Wort Engineering steht für eine Arbeitsweise. Begriffe sollen so genau sein, dass sich mit ihnen etwas entscheiden lässt und dass auffällt, wenn sie nicht tragen.</p>
+
+		<h2>Unsere Haltung</h2>
+		<p><strong>First Principles.</strong> Wir trennen geprüfte Grundsätze von geerbten Annahmen. Ein vertrautes Bild ist noch kein Grund.</p>
+		<p><strong>Fragen vor Standards.</strong> Bevor festgelegt wird, wie Agenten Identität technisch abbilden, sollte klar sein, was damit gemeint ist.</p>
+		<p><strong>Sichtbarer Anspruch.</strong> Wir kennzeichnen, was wir als Position vertreten, was offen ist und <a href="/was-wir-nicht-behaupten">was wir nicht behaupten</a>.</p>
+
+		<h2>Status</h2>
+		<p>Identity Engineering ist ein offenes philosophisches Projekt und kein Produktangebot. Die Texte geben den Stand unseres Nachdenkens wieder. Wenn ein Einwand trägt, ändern wir sie.</p>
+
+		<h2>Lizenz</h2>
+		<p>Der Code dieser Website steht unter der MIT-Lizenz. Texte und Essays stehen unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a>: Du darfst sie teilen und bearbeiten, wenn du Identity Engineering als Quelle nennst, auf die Lizenz verweist und Änderungen kenntlich machst. Beides liegt offen im <a href="https://github.com/identity-engineering/framework">Repository auf GitHub</a>.</p>
+
+		<h2>Kontakt</h2>
+		<!-- TODO: Kontakt-Mail bestaetigen -->
+		<p>Fragen und Einwände erreichen uns unter <a href="mailto:hello@identity-engineering.org">hello@identity-engineering.org</a>.</p>
+	</div>
+</Layout>
